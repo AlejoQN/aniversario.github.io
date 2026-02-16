@@ -1,0 +1,304 @@
+/* ══════════════════════════════════════════
+   REASONS CSS — Flores & Romance
+   Activado cuando body.theme-reasons
+══════════════════════════════════════════ */
+
+body.theme-reasons { background-color: #fff5f8; }
+
+/* ══ BACKGROUND PÁGINA ══ */
+body.theme-reasons #page-reasons {
+  background:
+    radial-gradient(ellipse 60% 50% at 10% 20%, rgba(255,182,210,0.35) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 60% at 90% 80%, rgba(255,200,220,0.4) 0%, transparent 60%),
+    radial-gradient(ellipse 30% 40% at 50% 50%, rgba(255,220,235,0.2) 0%, transparent 70%),
+    #fff5f8;
+}
+
+/* Petals */
+.petal {
+  position: absolute;
+  font-size: 1.4rem;
+  opacity: 0.2;
+  animation: petal-drift 15s ease-in-out infinite;
+}
+
+.p1 { top: 8%; left: 20%; animation-delay: 0s; font-size: 1rem; }
+.p2 { top: 30%; right: 10%; animation-delay: 4s; font-size: 1.3rem; }
+.p3 { bottom: 25%; left: 8%; animation-delay: 8s; }
+.p4 { bottom: 10%; right: 25%; animation-delay: 2s; font-size: 0.9rem; }
+
+@keyframes petal-drift {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg) translateX(0);
+    opacity: 0.2;
+  }
+  25% {
+    transform: translateY(-20px) rotate(15deg) translateX(8px);
+    opacity: 0.35;
+  }
+  50% {
+    transform: translateY(-8px) rotate(-5deg) translateX(-5px);
+    opacity: 0.25;
+  }
+  75% {
+    transform: translateY(-25px) rotate(10deg) translateX(4px);
+    opacity: 0.3;
+  }
+}
+
+/* Tulips */
+.tulip {
+  position: absolute;
+}
+
+.tulip.t1 {
+  width: 60px;
+  height: 120px;
+  left: 2%;
+  bottom: 5%;
+  opacity: 0.18;
+  animation: flower-sway 7s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+
+.tulip.t2 {
+  width: 50px;
+  height: 100px;
+  right: 3%;
+  bottom: 5%;
+  opacity: 0.16;
+  animation: flower-sway 9s ease-in-out infinite reverse;
+  transform-origin: bottom center;
+}
+
+.tulip.t3 {
+  width: 40px;
+  height: 90px;
+  left: 5%;
+  top: 15%;
+  opacity: 0.12;
+  animation: flower-sway 8s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+
+/* Lilies */
+.lily {
+  position: absolute;
+}
+
+.lily.l1 {
+  width: 80px;
+  height: 120px;
+  right: 2%;
+  top: 12%;
+  opacity: 0.14;
+  animation: flower-sway 10s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+
+.lily.l2 {
+  width: 65px;
+  height: 100px;
+  left: 50%;
+  bottom: 3%;
+  opacity: 0.12;
+  animation: flower-sway 8s ease-in-out infinite reverse;
+  transform-origin: bottom center;
+}
+
+@keyframes flower-sway {
+  0%, 100% { transform: rotate(-3deg); }
+  50% { transform: rotate(3deg); }
+}
+
+/* ══ REA CONTENT ══ */
+.rea-content {
+  min-height: calc(100vh - 64px);
+  padding: 4rem 3rem 5rem;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.rea-header {
+  text-align: center;
+  margin-bottom: 3.5rem;
+  animation: fade-up 0.9s ease forwards;
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.rea-label {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: #c9485b;
+  opacity: 0.75;
+  margin-bottom: 0.8rem;
+}
+
+.rea-title {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 6vw, 5rem);
+  font-weight: 400;
+  color: #4a1525;
+  line-height: 1.05;
+}
+
+.rea-title em {
+  font-style: italic;
+  color: #e06080;
+}
+
+/* ══ REASONS LIST ══ */
+.reasons-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  animation: fade-up 1.1s 0.2s ease both;
+}
+
+.reason-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.5rem;
+  padding: 2rem 0;
+  border-bottom: 1px solid rgba(255,182,210,0.3);
+  transition: all 0.3s ease;
+  position: relative;
+  cursor: default;
+}
+
+.reason-item::before {
+  content: '';
+  position: absolute;
+  left: -2rem;
+  right: -2rem;
+  top: 0;
+  bottom: 0;
+  background: rgba(255,182,210,0.08);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  border-radius: 12px;
+}
+
+.reason-item:hover::before {
+  opacity: 1;
+}
+
+.reason-item:last-child {
+  border-bottom: none;
+}
+
+.ri-flower {
+  font-size: 1.6rem;
+  flex-shrink: 0;
+  margin-top: 0.2rem;
+  animation: flower-bob 4s ease-in-out infinite;
+}
+
+@keyframes flower-bob {
+  0%, 100% { transform: rotate(-5deg); }
+  50% { transform: rotate(5deg); }
+}
+
+.ri-1 .ri-flower { animation-delay: 0s; }
+.ri-2 .ri-flower { animation-delay: 0.5s; }
+.ri-3 .ri-flower { animation-delay: 1s; }
+.ri-4 .ri-flower { animation-delay: 1.5s; }
+.ri-5 .ri-flower { animation-delay: 2s; }
+.ri-6 .ri-flower { animation-delay: 2.5s; }
+
+.ri-num {
+  font-family: var(--font-display);
+  font-size: 3rem;
+  font-weight: 400;
+  color: rgba(224,96,128,0.12);
+  line-height: 1;
+  min-width: 60px;
+  text-align: right;
+  flex-shrink: 0;
+  margin-top: -0.3rem;
+  transition: color 0.3s ease;
+}
+
+.reason-item:hover .ri-num {
+  color: rgba(224,96,128,0.25);
+}
+
+.ri-text {
+  flex: 1;
+  position: relative;
+  z-index: 1;
+}
+
+.ri-text h3 {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: #5c1a30;
+  margin-bottom: 0.5rem;
+}
+
+.ri-text p {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 300;
+  line-height: 1.7;
+  color: rgba(92,26,48,0.7);
+  font-style: italic;
+}
+
+/* ══ CLOSING ══ */
+.rea-closing {
+  text-align: center;
+  padding: 3rem 0 1rem;
+  animation: fade-up 1.3s 0.4s ease both;
+}
+
+.rea-heart-big {
+  font-size: 3.5rem;
+  color: #e06080;
+  display: block;
+  margin-bottom: 1rem;
+  animation: heart-beat 1.5s ease-in-out infinite;
+  line-height: 1;
+}
+
+@keyframes heart-beat {
+  0%, 100% { transform: scale(1); }
+  15% { transform: scale(1.15); }
+  30% { transform: scale(1); }
+  45% { transform: scale(1.1); }
+  60% { transform: scale(1); }
+}
+
+.rea-closing p {
+  font-family: var(--font-script);
+  font-size: 2rem;
+  color: #c9485b;
+}
+
+/* ══ RESPONSIVE ══ */
+@media (max-width: 768px) {
+  .rea-content {
+    padding: 3rem 1.5rem 4rem;
+  }
+
+  .reason-item::before {
+    left: -1rem;
+    right: -1rem;
+  }
+
+  .ri-num {
+    font-size: 2.2rem;
+    min-width: 46px;
+  }
+
+  .reason-item {
+    gap: 1rem;
+  }
+}

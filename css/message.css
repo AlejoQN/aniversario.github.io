@@ -1,0 +1,359 @@
+/* ══════════════════════════════════════════
+   MESSAGE CSS — Carta Estilo Hogwarts
+   Activado cuando body.theme-message
+══════════════════════════════════════════ */
+
+body.theme-message { background-color: #0d0a05; }
+
+/* ══ BACKGROUND — Oscuro mágico ══ */
+body.theme-message #page-message {
+  background:
+    radial-gradient(ellipse 70% 50% at 15% 20%, rgba(139,105,20,0.12) 0%, transparent 55%),
+    radial-gradient(ellipse 50% 60% at 85% 80%, rgba(100,70,10,0.15) 0%, transparent 55%),
+    radial-gradient(ellipse 40% 30% at 50% 50%, rgba(80,55,5,0.08) 0%, transparent 70%),
+    #080601;
+}
+
+/* ══ FONDO — Estrellas y partículas mágicas ══ */
+.msg-star {
+  position: absolute;
+  color: rgba(220, 190, 100, 0.35);
+  animation: msg-twinkle 4s ease-in-out infinite;
+  pointer-events: none;
+  font-style: normal;
+}
+.msg-star.st1 { top: 12%; left: 8%;  font-size: 0.7rem; animation-delay: 0s; }
+.msg-star.st2 { top: 28%; right: 6%; font-size: 0.5rem; animation-delay: 1.2s; }
+.msg-star.st3 { top: 65%; left: 5%;  font-size: 0.8rem; animation-delay: 2.4s; }
+.msg-star.st4 { top: 80%; right: 9%; font-size: 0.6rem; animation-delay: 0.7s; }
+.msg-star.st5 { top: 45%; left: 14%; font-size: 0.4rem; animation-delay: 1.8s; }
+.msg-star.st6 { top: 20%; right: 16%; font-size: 0.6rem; animation-delay: 3s; }
+
+@keyframes msg-twinkle {
+  0%, 100% { opacity: 0.3; transform: scale(1); }
+  50%       { opacity: 0.8; transform: scale(1.4); }
+}
+
+/* Lechuza decorativa */
+.msg-owl {
+  position: absolute;
+  font-size: 3.5rem;
+  opacity: 0.07;
+  right: 4%;
+  top: 18%;
+  animation: owl-float 8s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes owl-float {
+  0%, 100% { transform: translateY(0) rotate(-3deg); }
+  50%       { transform: translateY(-16px) rotate(3deg); }
+}
+
+/* Pluma decorativa */
+.msg-feather {
+  position: absolute;
+  font-size: 2.5rem;
+  opacity: 0.06;
+  left: 3%;
+  bottom: 20%;
+  transform: rotate(-30deg);
+  animation: feather-sway 10s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes feather-sway {
+  0%, 100% { transform: rotate(-30deg) translateY(0); }
+  50%       { transform: rotate(-22deg) translateY(-10px); }
+}
+
+/* Partículas doradas flotando */
+.msg-particle {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: rgba(212, 175, 55, 0.4);
+  animation: particle-rise 12s ease-in-out infinite;
+  pointer-events: none;
+}
+.mp1 { left: 20%; bottom: 10%; animation-delay: 0s;   animation-duration: 11s; }
+.mp2 { left: 45%; bottom: 5%;  animation-delay: 3s;   animation-duration: 14s; }
+.mp3 { left: 70%; bottom: 15%; animation-delay: 6s;   animation-duration: 10s; }
+.mp4 { left: 85%; bottom: 8%;  animation-delay: 1.5s; animation-duration: 13s; }
+
+@keyframes particle-rise {
+  0%   { transform: translateY(0) scale(1);    opacity: 0; }
+  10%  { opacity: 0.5; }
+  90%  { opacity: 0.3; }
+  100% { transform: translateY(-70vh) scale(0.3); opacity: 0; }
+}
+
+/* ══ CONTENIDO ══ */
+.msg-content {
+  min-height: calc(100vh - 64px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 1.5rem;
+}
+
+/* ══ SOBRE / ENVELOPE ══ */
+.msg-envelope-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  max-width: 680px;
+  width: 100%;
+  animation: letter-descend 1s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes letter-descend {
+  from { opacity: 0; transform: translateY(-40px) scale(0.96); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ══ PERGAMINO — carta principal ══ */
+.msg-paper {
+  width: 100%;
+  position: relative;
+  background:
+    /* manchas de envejecimiento */
+    radial-gradient(ellipse 30% 20% at 85% 10%, rgba(139,105,20,0.12) 0%, transparent 70%),
+    radial-gradient(ellipse 25% 15% at 10% 90%, rgba(100,70,10,0.10) 0%, transparent 70%),
+    radial-gradient(ellipse 20% 20% at 60% 50%, rgba(120,85,15,0.06) 0%, transparent 70%),
+    /* base pergamino */
+    linear-gradient(175deg, #f5e8c8 0%, #ede0b0 30%, #e8d898 60%, #e2d080 100%);
+  border-radius: 2px;
+  padding: 0;
+  box-shadow:
+    0 2px 0 #c8a830,
+    0 50px 100px rgba(0,0,0,0.75),
+    0 0 0 1px rgba(180,140,40,0.4),
+    inset 0 0 80px rgba(139,105,20,0.08);
+  overflow: visible;
+}
+
+/* Borde decorativo interior */
+.msg-paper::before {
+  content: '';
+  position: absolute;
+  inset: 12px;
+  border: 1px solid rgba(139,105,20,0.25);
+  border-radius: 1px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Textura de pergamino — líneas horizontales sutiles */
+.msg-paper::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent,
+    transparent 31px,
+    rgba(139,105,20,0.07) 31px,
+    rgba(139,105,20,0.07) 32px
+  );
+  pointer-events: none;
+  border-radius: 2px;
+  z-index: 1;
+}
+
+/* ══ CABECERA HOGWARTS ══ */
+.msg-hogwarts-header {
+  position: relative;
+  z-index: 3;
+  text-align: center;
+  padding: 2.2rem 3rem 1.5rem;
+  border-bottom: 1px solid rgba(139,105,20,0.2);
+}
+
+/* Escudo Hogwarts SVG */
+.msg-crest {
+  width: 80px;
+  height: 80px;
+  margin: 0 auto 1rem;
+  filter: drop-shadow(0 2px 8px rgba(100,70,0,0.4));
+}
+
+.msg-school-name {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #5a3e00;
+  line-height: 1.3;
+}
+
+.msg-school-motto {
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-style: italic;
+  color: rgba(90,62,0,0.6);
+  margin-top: 0.3rem;
+  letter-spacing: 0.05em;
+}
+
+/* Línea decorativa con ornamentos */
+.msg-ornament-line {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  margin-top: 1rem;
+  color: rgba(139,105,20,0.5);
+  font-size: 0.75rem;
+}
+.msg-ornament-line::before,
+.msg-ornament-line::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(139,105,20,0.35), transparent);
+}
+
+/* ══ CUERPO DE LA CARTA ══ */
+.msg-letter-body {
+  position: relative;
+  z-index: 3;
+  padding: 2rem 3rem 2.5rem;
+}
+
+.msg-address-block {
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  color: rgba(90,62,0,0.55);
+  letter-spacing: 0.05em;
+  line-height: 1.6;
+  margin-bottom: 1.8rem;
+  text-align: right;
+  font-style: italic;
+}
+
+.msg-salutation {
+  font-family: var(--font-script);
+  font-size: 2.4rem;
+  color: #4a3200;
+  margin-bottom: 1.4rem;
+  line-height: 1;
+}
+
+.msg-body {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.msg-body p {
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  font-weight: 300;
+  line-height: 1.9;
+  color: #3a2800;
+}
+
+.msg-body p em {
+  font-style: italic;
+  color: #7a5500;
+}
+
+/* ══ PIE: SELLO Y FIRMA ══ */
+.msg-footer {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: 1.5rem 3rem 2.2rem;
+  border-top: 1px solid rgba(139,105,20,0.15);
+  gap: 1rem;
+}
+
+.msg-signature-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.msg-sign-label {
+  font-family: var(--font-sans);
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(90,62,0,0.45);
+}
+
+.msg-signature {
+  font-family: var(--font-script);
+  font-size: 2.2rem;
+  color: #4a3200;
+  line-height: 1;
+}
+
+/* ══ SELLO DE LACRE SVG ══ */
+.msg-wax-seal {
+  flex-shrink: 0;
+  width: 90px;
+  height: 90px;
+  filter: drop-shadow(0 4px 12px rgba(100,0,0,0.5));
+  animation: seal-appear 1.2s 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@keyframes seal-appear {
+  from { transform: scale(0) rotate(-20deg); opacity: 0; }
+  to   { transform: scale(1) rotate(0deg);  opacity: 1; }
+}
+
+/* ══ P.D. ══ */
+.msg-ps-strip {
+  position: relative;
+  z-index: 3;
+  padding: 1rem 3rem 1.8rem;
+}
+
+.msg-ps-strip em {
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-style: italic;
+  color: rgba(90,62,0,0.5);
+  line-height: 1.6;
+}
+
+/* ══ DOBLEZ superior (esquina doblada) ══ */
+.msg-fold {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 0 38px 38px 0;
+  border-color: transparent rgba(139,105,20,0.3) transparent transparent;
+  z-index: 4;
+}
+.msg-fold::after {
+  content: '';
+  position: absolute;
+  top: -1px;
+  right: -38px;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 0 36px 36px 0;
+  border-color: transparent rgba(210,175,60,0.15) transparent transparent;
+}
+
+/* ══ RESPONSIVE ══ */
+@media (max-width: 768px) {
+  .msg-hogwarts-header { padding: 1.8rem 2rem 1.2rem; }
+  .msg-letter-body     { padding: 1.5rem 2rem 2rem; }
+  .msg-footer          { padding: 1.2rem 2rem 1.8rem; flex-direction: column-reverse; align-items: center; }
+  .msg-ps-strip        { padding: 0.8rem 2rem 1.5rem; }
+  .msg-salutation      { font-size: 2rem; }
+  .msg-body p          { font-size: 1rem; }
+  .msg-crest           { width: 64px; height: 64px; }
+  .msg-wax-seal        { width: 75px; height: 75px; }
+}

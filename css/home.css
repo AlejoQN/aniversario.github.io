@@ -1,0 +1,285 @@
+/* ══════════════════════════════════════════
+   HOME CSS — Pochacco & Ternura
+   Activado cuando body.theme-home
+══════════════════════════════════════════ */
+
+body.theme-home { background-color: #fff0f5; }
+
+/* ══ BACKGROUND PÁGINA ══ */
+body.theme-home #page-home {
+  background:
+    radial-gradient(ellipse 60% 50% at 20% 30%, #ffe0ee 0%, transparent 70%),
+    radial-gradient(ellipse 40% 60% at 80% 70%, #ffd6e8 0%, transparent 70%),
+    radial-gradient(ellipse 80% 40% at 50% 100%, #fff0f8 0%, transparent 80%),
+    #fff5f9;
+}
+
+/* Background Pochacco */
+.deco-pochacco.p1 {
+  width: 180px;
+  top: 8vh;
+  left: -4vw;
+  opacity: 0.1;
+  animation: float-slow 8s ease-in-out infinite;
+}
+
+.deco-pochacco.p2 {
+  width: 130px;
+  bottom: 10vh;
+  right: -2vw;
+  opacity: 0.09;
+  animation: float-slow 10s ease-in-out infinite reverse;
+}
+
+/* Stars */
+.star {
+  position: absolute;
+  font-family: sans-serif;
+  color: #f9a8b8;
+  opacity: 0.35;
+  animation: twinkle 3s ease-in-out infinite;
+}
+
+.s1 { top: 18%; left: 15%; font-size: 1rem; animation-delay: 0s; }
+.s2 { top: 35%; left: 82%; font-size: 0.7rem; animation-delay: 0.8s; }
+.s3 { top: 65%; left: 10%; font-size: 0.8rem; animation-delay: 1.4s; }
+.s4 { top: 75%; right: 18%; font-size: 1.1rem; animation-delay: 2s; }
+.s5 { top: 50%; left: 50%; font-size: 0.6rem; animation-delay: 0.4s; }
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.35; transform: scale(1); }
+  50% { opacity: 0.7; transform: scale(1.3); }
+}
+
+/* Floating hearts */
+.float-heart {
+  position: absolute;
+  font-size: 1.2rem;
+  color: #f9c6d0;
+  animation: float-up 12s ease-in-out infinite;
+}
+
+.h1 { left: 8%; bottom: 20%; animation-delay: 0s; }
+.h2 { left: 55%; bottom: 5%; animation-delay: 3s; }
+.h3 { right: 12%; bottom: 30%; animation-delay: 6s; }
+
+@keyframes float-up {
+  0% { transform: translateY(0) rotate(0deg); opacity: 0.4; }
+  50% { transform: translateY(-30px) rotate(10deg); opacity: 0.7; }
+  100% { transform: translateY(0) rotate(0deg); opacity: 0.4; }
+}
+
+/* Paws */
+.paw {
+  position: absolute;
+  font-size: 1rem;
+  opacity: 0.12;
+}
+
+.pw1 { top: 55%; left: 30%; transform: rotate(15deg); }
+.pw2 { top: 30%; right: 25%; transform: rotate(-10deg); }
+
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0) rotate(-3deg); }
+  50% { transform: translateY(-18px) rotate(3deg); }
+}
+
+/* ══ HOME CONTENT ══ */
+.home-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: calc(100vh - 64px);
+  padding: 3rem 2rem 2rem;
+  gap: 3rem;
+}
+
+/* ══ HERO ══ */
+.home-hero {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4rem;
+  max-width: 960px;
+  width: 100%;
+  animation: fade-up 1s ease forwards;
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.home-pochacco-main {
+  flex-shrink: 0;
+  position: relative;
+}
+
+.pochacco-big {
+  width: 220px;
+  height: 220px;
+  filter: drop-shadow(0 20px 40px rgba(255,100,150,0.3));
+  animation: pochacco-bounce 4s ease-in-out infinite;
+}
+
+@keyframes pochacco-bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+/* Glow behind pochacco */
+.home-pochacco-main::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 240px;
+  height: 240px;
+  background: radial-gradient(circle, rgba(255,182,210,0.5) 0%, transparent 70%);
+  z-index: -1;
+  animation: glow-pulse 3s ease-in-out infinite;
+}
+
+@keyframes glow-pulse {
+  0%, 100% { opacity: 0.6; transform: translate(-50%, -50%) scale(1); }
+  50% { opacity: 1; transform: translate(-50%, -50%) scale(1.1); }
+}
+
+.home-text {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.home-label {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #b83060;
+  opacity: 0.8;
+}
+
+.home-title {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 6vw, 5rem);
+  font-weight: 400;
+  line-height: 1.05;
+  color: #5c1a30;
+}
+
+.home-title em {
+  font-style: italic;
+  color: #e06080;
+}
+
+.home-subtitle {
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  font-weight: 300;
+  line-height: 1.7;
+  color: #7a3050;
+  max-width: 340px;
+  font-style: italic;
+}
+
+.home-date-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.5rem 1.2rem;
+  background: rgba(255,130,170,0.12);
+  border: 1px solid rgba(255,130,170,0.3);
+  border-radius: 100px;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  color: #b83060;
+  width: fit-content;
+  margin-top: 0.5rem;
+}
+
+.home-date-icon {
+  animation: pulse-heart 1.5s ease-in-out infinite;
+}
+
+/* ══ CARDS ROW ══ */
+.home-cards-row {
+  display: flex;
+  gap: 1.2rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  max-width: 800px;
+  width: 100%;
+  animation: fade-up 1.2s 0.3s ease both;
+}
+
+.home-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 1.6rem 2rem;
+  background: rgba(255,255,255,0.65);
+  border: 1px solid rgba(255,182,210,0.4);
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+  backdrop-filter: blur(10px);
+  min-width: 120px;
+  box-shadow: 0 4px 20px rgba(255,130,150,0.1);
+}
+
+.home-card:hover {
+  transform: translateY(-8px) scale(1.04);
+  box-shadow: 0 16px 40px rgba(255,130,150,0.25);
+  border-color: rgba(255,130,150,0.6);
+  background: rgba(255,255,255,0.85);
+}
+
+.card-icon {
+  font-size: 1.8rem;
+  line-height: 1;
+}
+
+.card-label {
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #7a3050;
+}
+
+/* ══ RESPONSIVE ══ */
+@media (max-width: 768px) {
+  .home-hero {
+    flex-direction: column;
+    gap: 2rem;
+    text-align: center;
+  }
+
+  .home-subtitle {
+    max-width: 100%;
+  }
+
+  .home-date-badge {
+    margin: 0.5rem auto 0;
+  }
+
+  .pochacco-big {
+    width: 170px;
+    height: 170px;
+  }
+
+  .home-title {
+    font-size: 3rem;
+  }
+
+  .home-content {
+    padding: 2rem 1.5rem;
+    gap: 2rem;
+  }
+}

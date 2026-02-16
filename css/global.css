@@ -1,0 +1,250 @@
+/* ══════════════════════════════════════════
+   GLOBAL CSS — Variables compartidas y base
+   Cargado en todas las vistas via index.html
+══════════════════════════════════════════ */
+
+:root {
+  /* Color system */
+  --pink-soft: #ffd6e4;
+  --pink-medium: #ffb3c6;
+  --pink-warm: #ff8fab;
+  --pink-deep: #e06080;
+  --rose: #c9485b;
+  --cream: #fff9f5;
+  --ivory: #fef5ec;
+
+  /* Slytherin */
+  --sly-dark: #0a0f0d;
+  --sly-green: #1b4332;
+  --sly-emerald: #2d6a4f;
+  --sly-light: #74c69d;
+  --sly-silver: #d0d4c8;
+  --sly-gold: #c9a84c;
+
+  /* Ferrari */
+  --ferrari-red: #c9000c;
+  --ferrari-dark: #1a0203;
+  --ferrari-cream: #f5f0e8;
+  --ferrari-silver: #b8bec7;
+
+  /* Coffee */
+  --coffee-dark: #3d1c02;
+  --coffee-medium: #7a4420;
+  --coffee-light: #c4a882;
+  --coffee-cream: #f5e6d0;
+  --coffee-warm: #e8d5b5;
+
+  /* Fonts */
+  --font-display: 'Playfair Display', serif;
+  --font-script: 'Sacramento', cursive;
+  --font-body: 'Cormorant Garamond', serif;
+  --font-sans: 'DM Sans', sans-serif;
+
+  /* Spacing */
+  --nav-h: 64px;
+}
+
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* ══ NAV ══ */
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  height: var(--nav-h);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 2.5rem;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  background: rgba(255,255,255,0.12);
+  border-bottom: 1px solid rgba(255,255,255,0.18);
+  transition: background 0.6s ease;
+}
+
+.nav-logo {
+  font-size: 1.5rem;
+  color: white;
+  text-shadow: 0 0 20px rgba(255,100,130,0.8);
+  animation: pulse-heart 2s ease-in-out infinite;
+}
+
+@keyframes pulse-heart {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+}
+
+.nav-links {
+  display: flex;
+  gap: 2rem;
+  list-style: none;
+}
+
+.nav-link {
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.8);
+  text-decoration: none;
+  position: relative;
+  transition: color 0.3s ease;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: currentColor;
+  transition: width 0.3s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: white;
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+  width: 100%;
+}
+
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+}
+
+.nav-toggle span {
+  width: 24px;
+  height: 1.5px;
+  background: white;
+  transition: all 0.3s;
+}
+
+/* ══ PAGES ══ */
+.page {
+  display: none;
+  min-height: 100vh;
+  padding-top: var(--nav-h);
+  position: relative;
+  overflow: hidden;
+}
+
+.page.active {
+  display: block;
+  animation: page-enter 0.7s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ══ BACKGROUND LAYER ══ */
+.bg-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+/* ══ PAGE CONTENT ══ */
+.page-content {
+  position: relative;
+  z-index: 1;
+}
+
+/* ══ SHARED DECO ══ */
+.deco {
+  position: absolute;
+  opacity: 0.13;
+  pointer-events: none;
+}
+
+/* ══ SCROLLBAR ══ */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255,255,255,0.3);
+  border-radius: 3px;
+}
+
+/* ══ MOBILE ══ */
+@media (max-width: 768px) {
+  :root {
+    --nav-h: 56px;
+  }
+
+  .nav {
+    padding: 0 1.5rem;
+  }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: var(--nav-h);
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    gap: 0;
+    padding: 1rem 0;
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    background: rgba(0,0,0,0.85);
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+
+  .nav-links.open {
+    display: flex;
+  }
+
+  .nav-links li {
+    padding: 0.8rem 2rem;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+
+  .nav-link {
+    font-size: 0.9rem;
+  }
+
+  .nav-toggle {
+    display: flex;
+  }
+}
